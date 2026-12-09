@@ -6,6 +6,9 @@ import net.minecraft.client.Minecraft
 
 //? if >=1.21 {
 import net.minecraft.client.resources.sounds.SimpleSoundInstance
+//? if >=26.4 {
+/*import net.minecraft.core.Holder
+*///?}
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.inventory.Slot
@@ -122,7 +125,9 @@ object GameSession {
     }
 
     fun playLockSound(locked: Boolean) {
-        //? if >=1.21 {
+        //? if >=26.4 {
+        /*client.soundManager.play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.EXPERIENCE_ORB_PICKUP), if (locked) 1.2f else 0.8f, 0.25f))
+        *///?} elif >=1.21 {
         client.soundManager.play(SimpleSoundInstance.forUI(SoundEvents.EXPERIENCE_ORB_PICKUP, if (locked) 1.2f else 0.8f))
         //?} else {
         /*client.soundManager.play(SimpleSoundInstance.of(Identifier("random.orb"), if (locked) 1.2f else 0.8f))
@@ -130,7 +135,9 @@ object GameSession {
     }
 
     fun playBlockedSound() {
-        //? if >=1.21 {
+        //? if >=26.4 {
+        /*client.soundManager.play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BASS, 1f, 0.25f))
+        *///?} elif >=1.21 {
         client.soundManager.play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BASS, 1f))
         //?} else {
         /*client.soundManager.play(SimpleSoundInstance.of(Identifier("note.bass"), 1f))

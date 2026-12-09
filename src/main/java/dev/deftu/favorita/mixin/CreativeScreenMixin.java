@@ -20,6 +20,10 @@ import net.minecraft.inventory.slot.InventorySlot;
 import net.minecraft.item.ItemStack;
 *///?}
 
+//? if >=26.4 {
+/*import net.minecraft.client.gui.components.inventory.SlotWidget;
+*///?}
+
 //? if >=26.1 {
 import net.minecraft.world.inventory.ContainerInput;
 //?} elif >=1.21 {
@@ -33,7 +37,12 @@ import net.minecraft.world.inventory.ContainerInput;
 /*@Mixin(CreativeInventoryScreen.class)
 *///?}
 public class CreativeScreenMixin {
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
+    private void favorita$blockLockedSlots(SlotWidget widget, int slotId, int button, ContainerInput input, CallbackInfo ci) {
+        if (SlotLocks.blocksCreativeClick(widget == null ? null : widget.slot(), button, input.ordinal())) ci.cancel();
+    }
+    *///?} elif >=26.1 {
     @Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
     private void favorita$blockLockedSlots(Slot slot, int slotId, int button, ContainerInput input, CallbackInfo ci) {
         if (SlotLocks.blocksCreativeClick(slot, button, input.ordinal())) ci.cancel();

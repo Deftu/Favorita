@@ -31,6 +31,13 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 /*import net.minecraft.client.gui.GuiGraphics;
 *///?}
 
+//? if >=26.4 {
+/*import java.util.List;
+import net.minecraft.client.gui.components.inventory.SlotGroup;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
+import org.spongepowered.asm.mixin.Final;
+*///?}
+
 //? if >=1.21.10 {
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -42,13 +49,27 @@ import net.minecraft.client.input.MouseButtonEvent;
 /*@Mixin(InventoryMenuScreen.class)
 *///?}
 public abstract class ContainerScreenMixin {
-    //? if >=1.21 {
+    //? if >=26.4 {
+    /*@Shadow @Final private List<SlotGroup> slotGroups;
+
+    @Shadow protected abstract SlotWidget getHoveredSlot();
+    *///?} elif >=1.21 {
     @Shadow protected Slot hoveredSlot;
     //?} else {
     /*@Shadow private InventorySlot hoveredSlot;
     *///?}
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Inject(method = "extractSlots", at = @At("TAIL"))
+    private void favorita$drawLocks(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        for (SlotGroup group : this.slotGroups) {
+            for (SlotWidget widget : group.children()) {
+                Slot slot = widget.slot();
+                if (slot.isActive() && SlotLocks.isLocked(slot)) LockOverlay.draw(graphics, widget.getX() + 1, widget.getY() + 1);
+            }
+        }
+    }
+    *///?} elif >=26.1 {
     @Inject(method = "extractSlot", at = @At("TAIL"))
     private void favorita$drawLock(GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
         if (SlotLocks.isLocked(slot)) LockOverlay.draw(graphics, slot.x, slot.y);
@@ -118,6 +139,11 @@ public abstract class ContainerScreenMixin {
 
     @Unique
     private boolean favorita$toggleHovered() {
+        //? if >=26.4 {
+        /*SlotWidget hovered = this.getHoveredSlot();
+        return SlotLocks.toggle(hovered == null ? null : hovered.slot());
+        *///?} else {
         return SlotLocks.toggle(this.hoveredSlot);
+        //?}
     }
 }

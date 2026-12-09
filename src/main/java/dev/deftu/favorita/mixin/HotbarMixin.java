@@ -37,7 +37,13 @@ import net.minecraft.client.gui.GuiGraphics;
 *///?}
 public class HotbarMixin {
     // Hotbar slots are drawn with seeds 1 to 9 in order, and the offhand comes after them
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Inject(method = "extractSlot", at = @At("TAIL"))
+    private void favorita$drawLock(GuiGraphicsExtractor graphics, int x, int y, Player player, ItemStack stack, int seed, CallbackInfo ci) {
+        int index = seed <= 9 ? seed - 1 : GameSession.OFFHAND_SLOT;
+        LockOverlay.draw(graphics, x, y, SlotLocks.hotbarLockAlpha(index));
+    }
+    *///?} elif >=26.1 {
     @Inject(method = "extractSlot", at = @At("TAIL"))
     private void favorita$drawLock(GuiGraphicsExtractor graphics, int x, int y, DeltaTracker delta, Player player, ItemStack stack, int seed, CallbackInfo ci) {
         int index = seed <= 9 ? seed - 1 : GameSession.OFFHAND_SLOT;
