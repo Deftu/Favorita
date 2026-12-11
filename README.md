@@ -13,7 +13,7 @@ Lock your favorite inventory slots so you never drop or move them by accident.
 ---
 
 ## What it does
-Press the favorite slot key (`B` by default) while hovering a slot in your inventory to lock it. Press it outside an inventory to lock the hotbar slot you're holding. Press it again to unlock.
+Bind the favorite slot key in Favorita's OneConfig settings first. It has no key by default. Then press it while hovering a slot in your inventory to lock it. Press it outside an inventory to lock the hotbar slot you're holding. Press it again to unlock.
 
 A locked slot stops you from dropping its item, picking it up, putting items into it, moving it with shift-click, number keys or the offhand key, and gathering from it with a double-click. Shift-clicked and dragged stacks skip it and go to the next free slot. It works on your hotbar, main inventory, armor and offhand, in any container, in survival and creative.
 

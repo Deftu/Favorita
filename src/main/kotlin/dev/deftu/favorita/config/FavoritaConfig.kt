@@ -6,12 +6,6 @@ import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.KtConfig
 import org.polyfrost.oneconfig.api.ui.v1.keybind.KeybindHelper
 
-//? if >=1.21 {
-import com.mojang.blaze3d.platform.InputConstants
-//?} else {
-/*import org.polyfrost.oneconfig.internal.legacy.InputConstants
-*///?}
-
 enum class HotbarLocks(val label: String) {
     ALWAYS("Always"),
     WHEN_USED("When used"),
@@ -32,7 +26,7 @@ object FavoritaConfig : KtConfig("favorita.json", Favorita.NAME, Category.QOL, F
 
     var favoriteKey by keybind(
         name = "Favorite slot",
-        def = KeybindHelper.builder().key(InputConstants.KEY_B).action(Runnable(SlotLocks::toggleSelectedHotbarSlot)).build(),
+        def = KeybindHelper.builder().action(Runnable(SlotLocks::toggleSelectedHotbarSlot)).build(),
         nameKey = "key.favorita.favorite",
         description = "Locks or unlocks the hovered slot in an inventory, or your selected hotbar slot while playing.",
         category = GENERAL,
