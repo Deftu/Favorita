@@ -59,7 +59,7 @@ object GameSession {
     val selectedHotbarSlot: Int
         get() {
             val player = client.player ?: return -1
-            //? if >=1.21.5 {
+            //? if >=1.21.11 {
             return player.inventory.selectedSlot
             //?} elif >=1.21 {
             /*return player.inventory.selected

@@ -72,7 +72,7 @@ public class CreativeScreenMixin {
     }
     *///?}
 
-    //? if >=1.21.4 {
+    //? if >=1.21.11 {
     // From 1.21.4 the bin also empties each slot on the client before telling the server
     @WrapWithCondition(method = "slotClicked", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/Slot;set(Lnet/minecraft/world/item/ItemStack;)V"))
     private boolean favorita$keepLockedSlotsLocally(Slot slot, ItemStack stack) {

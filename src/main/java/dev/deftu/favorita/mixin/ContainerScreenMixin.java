@@ -38,7 +38,7 @@ import net.minecraft.client.gui.components.inventory.SlotWidget;
 import org.spongepowered.asm.mixin.Final;
 *///?}
 
-//? if >=1.21.10 {
+//? if >=1.21.11 {
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 //?}
@@ -92,7 +92,7 @@ public abstract class ContainerScreenMixin {
     *///?}
 
     // OneConfig stores 1.8.9 binds in modern key codes, so LWJGL 2's codes are translated before comparing
-    //? if >=1.21.10 {
+    //? if >=1.21.11 {
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private void favorita$toggleOnKey(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
         if (FavoriteKey.matchesKey(event.key()) && favorita$toggleHovered()) cir.setReturnValue(true);

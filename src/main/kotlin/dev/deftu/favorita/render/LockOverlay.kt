@@ -88,7 +88,7 @@ object LockOverlay {
 
     // Items sit at a raised depth until 1.21.6 draws in submission order, so the overlay is lifted above them
     private fun begin(graphics: SlotGraphics) {
-        //? if >=1.21 && <1.21.6 {
+        //? if >=1.21 && <1.21.11 {
         /*graphics.pose().pushPose()
         graphics.pose().translate(0f, 0f, 300f)
         *///?} elif <1.21 {
@@ -99,7 +99,7 @@ object LockOverlay {
     }
 
     private fun end(graphics: SlotGraphics) {
-        //? if >=1.21 && <1.21.6 {
+        //? if >=1.21 && <1.21.11 {
         /*graphics.pose().popPose()
         *///?} elif <1.21 {
         /*GlStateManager.color4f(1f, 1f, 1f, 1f)
