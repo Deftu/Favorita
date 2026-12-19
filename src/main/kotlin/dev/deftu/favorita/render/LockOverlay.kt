@@ -3,6 +3,7 @@ package dev.deftu.favorita.render
 import dev.deftu.favorita.Favorita
 import dev.deftu.favorita.config.FavoritaConfig
 import javax.imageio.ImageIO
+import kotlin.math.abs
 
 //? if >=26.1 {
 import net.minecraft.client.gui.GuiGraphicsExtractor
@@ -10,7 +11,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 /*import net.minecraft.client.gui.GuiGraphics
 *///?} else {
 /*import net.minecraft.client.gui.GuiElement
-import net.minecraft.client.render.platform.GlStateManager
+import com.mojang.blaze3d.platform.GlStateManager
 *///?}
 
 //? if >=26.1 {
@@ -55,7 +56,7 @@ object LockOverlay {
     // lock.png's near-identical greys are merged into a few shades, so whole areas become one fill each
     private val SHADES = intArrayOf(0, 75, 113, 152, 214)
 
-    private fun snap(argb: Int): Int = SHADES.minBy { kotlin.math.abs(it - (argb and 0xFF)) }
+    private fun snap(argb: Int): Int = SHADES.minBy { abs(it - (argb and 0xFF)) }
 
     @JvmStatic
     @JvmOverloads
@@ -63,31 +64,7 @@ object LockOverlay {
         if (alpha <= 0f) return
         val tint = FavoritaConfig.lockColor.argb
         val tintAlpha = ((tint ushr 24) * alpha).toInt().coerceIn(0, 255)
-        begin(graphics)
-        try {
-            fill(graphics, x, y, x + SIZE, y + SIZE, (tintAlpha shl 24) or (tint and 0xFFFFFF))
-            if (FavoritaConfig.showLockIcon) {
-                val iconAlpha = (166 * alpha).toInt().coerceIn(0, 255) shl 24
-                for (rect in padlock) {
-                    val shade = (rect.shade shl 16) or (rect.shade shl 8) or rect.shade
-                    fill(graphics, x + rect.x, y + rect.y, x + rect.x + rect.width, y + rect.y + rect.height, iconAlpha or shade)
-                }
-            }
-        } finally {
-            end(graphics)
-        }
-    }
-
-    private fun fill(graphics: SlotGraphics, x1: Int, y1: Int, x2: Int, y2: Int, argb: Int) {
-        //? if >=1.21 {
-        graphics.fill(x1, y1, x2, y2, argb)
-        //?} else {
-        /*GuiElement.fill(x1, y1, x2, y2, argb)
-        *///?}
-    }
-
-    // Items sit at a raised depth until 1.21.6 draws in submission order, so the overlay is lifted above them
-    private fun begin(graphics: SlotGraphics) {
+        // Items sit at a raised depth until 1.21.6 draws in submission order, so the overlay is lifted above them
         //? if >=1.21 && <1.21.11 {
         /*graphics.pose().pushPose()
         graphics.pose().translate(0f, 0f, 300f)
@@ -96,15 +73,28 @@ object LockOverlay {
         GlStateManager.translatef(0f, 0f, 300f)
         GlStateManager.disableLighting()
         *///?}
-    }
-
-    private fun end(graphics: SlotGraphics) {
+        fill(graphics, x, y, x + SIZE, y + SIZE, (tintAlpha shl 24) or (tint and 0xFFFFFF))
+        if (FavoritaConfig.showLockIcon) {
+            val iconAlpha = (166 * alpha).toInt().coerceIn(0, 255) shl 24
+            for (rect in padlock) {
+                val shade = (rect.shade shl 16) or (rect.shade shl 8) or rect.shade
+                fill(graphics, x + rect.x, y + rect.y, x + rect.x + rect.width, y + rect.y + rect.height, iconAlpha or shade)
+            }
+        }
         //? if >=1.21 && <1.21.11 {
         /*graphics.pose().popPose()
         *///?} elif <1.21 {
         /*GlStateManager.color4f(1f, 1f, 1f, 1f)
         GlStateManager.enableLighting()
         GlStateManager.popMatrix()
+        *///?}
+    }
+
+    private fun fill(graphics: SlotGraphics, x1: Int, y1: Int, x2: Int, y2: Int, argb: Int) {
+        //? if >=1.21 {
+        graphics.fill(x1, y1, x2, y2, argb)
+        //?} else {
+        /*GuiElement.fill(x1, y1, x2, y2, argb)
         *///?}
     }
 }

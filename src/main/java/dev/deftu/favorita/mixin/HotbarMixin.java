@@ -13,8 +13,8 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 //?} else {
-/*import net.minecraft.client.gui.GameGui;
-import net.minecraft.entity.living.player.PlayerEntity;
+/*import net.minecraft.client.gui.Gui;
+import net.minecraft.world.entity.player.Player;
 *///?}
 
 //? if >=26.2 {
@@ -33,7 +33,7 @@ import net.minecraft.client.gui.GuiGraphics;
 //?} elif >=1.21 {
 /*@Mixin(Gui.class)
 *///?} else {
-/*@Mixin(GameGui.class)
+/*@Mixin(Gui.class)
 *///?}
 public class HotbarMixin {
     // Hotbar slots are drawn with seeds 1 to 9 in order, and the offhand comes after them
@@ -57,7 +57,7 @@ public class HotbarMixin {
     }
     *///?} else {
     /*@Inject(method = "renderItemSlot", at = @At("TAIL"))
-    private void favorita$drawLock(int index, int x, int y, float tickDelta, PlayerEntity player, CallbackInfo ci) {
+    private void favorita$drawLock(int index, int x, int y, float tickDelta, Player player, CallbackInfo ci) {
         LockOverlay.draw(null, x, y, SlotLocks.hotbarLockAlpha(index));
     }
     *///?}

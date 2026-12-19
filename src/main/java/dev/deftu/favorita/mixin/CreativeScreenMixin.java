@@ -1,11 +1,11 @@
 package dev.deftu.favorita.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import dev.deftu.favorita.slots.SlotLocks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 //? if >=1.21 {
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
@@ -17,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 /*import net.minecraft.client.ClientPlayerInteractionManager;
 import net.minecraft.client.gui.screen.game.inventory.CreativeInventoryScreen;
 import net.minecraft.inventory.slot.InventorySlot;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 *///?}
 
 //? if >=26.4 {
@@ -38,24 +38,24 @@ import net.minecraft.world.inventory.ContainerInput;
 *///?}
 public class CreativeScreenMixin {
     //? if >=26.4 {
-    /*@Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
-    private void favorita$blockLockedSlots(SlotWidget widget, int slotId, int button, ContainerInput input, CallbackInfo ci) {
-        if (SlotLocks.blocksCreativeClick(widget == null ? null : widget.slot(), button, input.ordinal())) ci.cancel();
+    /*@WrapMethod(method = "slotClicked")
+    private void favorita$blockLockedSlots(SlotWidget widget, int slotId, int button, ContainerInput input, Operation<Void> original) {
+        if (!SlotLocks.blocksCreativeClick(widget == null ? null : widget.slot(), button, input)) original.call(widget, slotId, button, input);
     }
     *///?} elif >=26.1 {
-    @Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
-    private void favorita$blockLockedSlots(Slot slot, int slotId, int button, ContainerInput input, CallbackInfo ci) {
-        if (SlotLocks.blocksCreativeClick(slot, button, input.ordinal())) ci.cancel();
+    @WrapMethod(method = "slotClicked")
+    private void favorita$blockLockedSlots(Slot slot, int slotId, int button, ContainerInput input, Operation<Void> original) {
+        if (!SlotLocks.blocksCreativeClick(slot, button, input)) original.call(slot, slotId, button, input);
     }
     //?} elif >=1.21 {
-    /*@Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
-    private void favorita$blockLockedSlots(Slot slot, int slotId, int button, ClickType type, CallbackInfo ci) {
-        if (SlotLocks.blocksCreativeClick(slot, button, type.ordinal())) ci.cancel();
+    /*@WrapMethod(method = "slotClicked")
+    private void favorita$blockLockedSlots(Slot slot, int slotId, int button, ClickType type, Operation<Void> original) {
+        if (!SlotLocks.blocksCreativeClick(slot, button, type)) original.call(slot, slotId, button, type);
     }
     *///?} else {
-    /*@Inject(method = "clickSlot", at = @At("HEAD"), cancellable = true)
-    private void favorita$blockLockedSlots(InventorySlot slot, int slotId, int button, int action, CallbackInfo ci) {
-        if (SlotLocks.blocksCreativeClick(slot, button, action)) ci.cancel();
+    /*@WrapMethod(method = "clickSlot")
+    private void favorita$blockLockedSlots(InventorySlot slot, int slotId, int button, int action, Operation<Void> original) {
+        if (!SlotLocks.blocksCreativeClick(slot, button, action)) original.call(slot, slotId, button, action);
     }
     *///?}
 
@@ -66,7 +66,7 @@ public class CreativeScreenMixin {
         return !SlotLocks.keepsOnCreativeClear(slotId);
     }
     //?} else {
-    /*@WrapWithCondition(method = "clickSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/ClientPlayerInteractionManager;addItemToCreativeMenu(Lnet/minecraft/item/ItemStack;I)V"))
+    /*@WrapWithCondition(method = "clickSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/ClientPlayerInteractionManager;addItemToCreativeMenu(Lnet/minecraft/world/item/ItemStack;I)V"))
     private boolean favorita$keepLockedSlots(ClientPlayerInteractionManager interactionManager, ItemStack stack, int slotId) {
         return !SlotLocks.keepsOnCreativeClear(slotId);
     }
