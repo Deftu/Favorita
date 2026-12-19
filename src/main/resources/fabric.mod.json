@@ -23,6 +23,7 @@
             }
         ]
     },
+    "accessWidener": "favorita.ct",
     "mixins": [
         "favorita.mixins.json"
     ],

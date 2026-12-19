@@ -9,8 +9,8 @@ import org.apache.logging.log4j.Logger
 import org.polyfrost.oneconfig.api.commands.v1.CommandManager
 
 object Favorita : ClientModInitializer {
-    const val NAME = "@MOD_NAME@"
-    const val ID = "@MOD_ID@"
+    const val NAME = "Favorita"
+    const val ID = "favorita"
     const val ICON = "/assets/favorita/favorita.svg"
 
     @JvmField
@@ -22,7 +22,10 @@ object Favorita : ClientModInitializer {
         FavoriteKey.register()
         CommandManager.register(
             CommandManager.literal(ID)
-                .executes { FavoritaActions.openConfig(); 1 }
+                .executes {
+                    FavoritaActions.openConfig()
+                    1
+                }
                 .then(CommandManager.literal("clear").executes { if (FavoritaActions.clearCurrent()) 1 else 0 }),
         )
     }

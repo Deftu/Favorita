@@ -27,11 +27,7 @@ object SlotLocks {
     /** The world or server whose locks apply right now, refreshed whenever the client's level changes */
     val currentPlace: GameSession.Place?
         get() {
-            //? if >=1.21 {
             val level = Minecraft.getInstance().level
-            //?} else {
-            /*val level = Minecraft.getInstance().world
-            *///?}
             if (level !== cachedLevel) {
                 // The level can exist a moment before the player does, so it only counts as seen once the place resolves
                 val place = if (level == null) null else GameSession.currentPlace ?: return null
@@ -76,7 +72,6 @@ object SlotLocks {
         toggle(selected)
     }
 
-
     /** Whether a click on the open menu would take from or overwrite a locked slot */
     @JvmStatic
     fun blocksMenuClick(slotId: Int, button: Int, action: Int): Boolean {
@@ -91,6 +86,9 @@ object SlotLocks {
         return blocked
     }
 
+    @JvmStatic
+    fun blocksMenuClick(slotId: Int, button: Int, action: Enum<*>): Boolean = blocksMenuClick(slotId, button, action.ordinal)
+
     /** The creative screen handles its own clicks, so it is checked against the clicked slot directly */
     @JvmStatic
     fun blocksCreativeClick(slot: MenuSlot?, button: Int, action: Int): Boolean {
@@ -104,6 +102,9 @@ object SlotLocks {
         val target = slot?.let(GameSession::creativeTargetId) ?: return false
         return action == QUICK_MOVE && quickMoveAround(true, target, button)
     }
+
+    @JvmStatic
+    fun blocksCreativeClick(slot: MenuSlot?, button: Int, action: Enum<*>): Boolean = blocksCreativeClick(slot, button, action.ordinal)
 
     /** Sends a shift-click's items past locked slots. True when the original click must not go through */
     private fun quickMoveAround(inPlayerMenu: Boolean, slotId: Int, button: Int): Boolean =
@@ -172,9 +173,11 @@ object SlotLocks {
         if (FavoritaConfig.playSounds) GameSession.playBlockedSound()
         when (FavoritaConfig.blockedFeedback) {
             BlockedFeedback.NOTIFICATION -> Notifications.info("Slot locked", hint)
+
             BlockedFeedback.CHAT -> Platform.compatibility().displayChatMessage(
                 Component.translatable().key("message.favorita.blocked").fallback("This slot is locked!").color(NamedTextColor.RED).build(),
             )
+
             BlockedFeedback.NONE -> Unit
         }
     }

@@ -8,10 +8,10 @@ import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 //?} else {
-/*import net.minecraft.block.Blocks
+/*import net.minecraft.world.level.block.Blocks
 import net.minecraft.inventory.menu.InventoryMenu
 import net.minecraft.inventory.slot.InventorySlot
-import net.minecraft.item.ItemStack
+import net.minecraft.world.item.ItemStack
 *///?}
 
 //? if >=26.1 {
@@ -45,7 +45,7 @@ object QuickMoves {
         //? if >=1.21 {
         val menu: AbstractContainerMenu = if (inPlayerMenu) player.inventoryMenu else player.containerMenu
         //?} else {
-        /*val menu: InventoryMenu = if (inPlayerMenu) player.playerMenu else player.menu
+        /*val menu: InventoryMenu = if (inPlayerMenu) player.inventoryMenu else player.containerMenu
         *///?}
         if (slotId !in menu.slots.indices) return Result.UNTOUCHED
         val lockedIds = menu.slots.indices.filter { isLocked(GameSession.inventoryIndex(menu.slots[it])) }
@@ -80,7 +80,7 @@ object QuickMoves {
 
     //? if >=1.21 {
     private fun simulate(menu: AbstractContainerMenu, slotId: Int, button: Int, barriers: List<Int>): Outcome {
-        val player = client.player!!
+        val player = checkNotNull(client.player)
         val before = menu.slots.map { it.item.copy() }
         val carried = menu.carried.copy()
         try {
@@ -98,10 +98,11 @@ object QuickMoves {
     }
 
     private fun click(menu: AbstractContainerMenu, slotId: Int) {
+        val player = client.player ?: return
         //? if >=26.1 {
-        client.gameMode?.handleContainerInput(menu.containerId, slotId, 0, ContainerInput.PICKUP, client.player!!)
+        client.gameMode?.handleContainerInput(menu.containerId, slotId, 0, ContainerInput.PICKUP, player)
         //?} else {
-        /*client.gameMode?.handleInventoryMouseClick(menu.containerId, slotId, 0, ClickType.PICKUP, client.player!!)
+        /*client.gameMode?.handleInventoryMouseClick(menu.containerId, slotId, 0, ClickType.PICKUP, player)
         *///?}
     }
 
@@ -116,7 +117,7 @@ object QuickMoves {
     private fun setStack(slot: Slot, stack: ItemStack) = slot.set(stack)
     //?} else {
     /*private fun simulate(menu: InventoryMenu, slotId: Int, button: Int, barriers: List<Int>): Outcome {
-        val player = client.player!!
+        val player = checkNotNull(client.player)
         val before = menu.slots.map { it.item?.copy() }
         val carried = player.inventory.cursorItem?.copy()
         try {
@@ -138,8 +139,8 @@ object QuickMoves {
     }
 
     private fun sameStack(a: ItemStack?, b: ItemStack?) = ItemStack.matches(a, b)
-    private fun count(stack: ItemStack?) = stack?.size ?: 0
-    private fun maxCount(slot: InventorySlot, stack: ItemStack?) = minOf(slot.maxStackSize, stack?.maxSize ?: 64)
+    private fun count(stack: ItemStack?) = stack?.count ?: 0
+    private fun maxCount(slot: InventorySlot, stack: ItemStack?) = minOf(slot.maxStackSize, stack?.maxStackSize ?: 64)
     private fun mayPlace(slot: InventorySlot, stack: ItemStack?) = slot.isItemAllowed(stack)
     private fun setStack(slot: InventorySlot, stack: ItemStack?) = slot.setItem(stack)
     *///?}
