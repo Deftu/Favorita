@@ -1,0 +1,11 @@
+classTweaker v1 official
+
+#? if >=1.21 {
+accessible class net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen$SlotWrapper
+accessible field net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen$SlotWrapper target Lnet/minecraft/world/inventory/Slot;
+accessible field net/minecraft/world/inventory/Slot slot I
+#?} else {
+#accessible class net/minecraft/client/gui/screen/game/inventory/CreativeInventoryScreen$CreativeInventorySlot
+#accessible field net/minecraft/client/gui/screen/game/inventory/CreativeInventoryScreen$CreativeInventorySlot slot Lnet/minecraft/inventory/slot/InventorySlot;
+#accessible field net/minecraft/inventory/slot/InventorySlot id I
+#?}

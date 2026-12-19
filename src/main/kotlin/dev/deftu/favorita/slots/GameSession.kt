@@ -1,10 +1,9 @@
 package dev.deftu.favorita.slots
 
-import dev.deftu.favorita.mixin.CreativeSlotAccessor
-import dev.deftu.favorita.mixin.SlotAccessor
 import net.minecraft.client.Minecraft
 
 //? if >=1.21 {
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen
 import net.minecraft.client.resources.sounds.SimpleSoundInstance
 //? if >=26.4 {
 /*import net.minecraft.core.Holder
@@ -15,11 +14,12 @@ import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.storage.LevelResource
 //?} else {
-/*import net.minecraft.client.sound.instance.SimpleSoundInstance
-import net.minecraft.entity.living.player.PlayerInventory
+/*import net.minecraft.client.gui.screen.game.inventory.CreativeInventoryScreen
+import net.minecraft.client.sound.instance.SimpleSoundInstance
+import net.minecraft.world.entity.player.Inventory
 import net.minecraft.inventory.slot.InventorySlot
-import net.minecraft.item.ItemStack
-import net.minecraft.resource.Identifier
+import net.minecraft.world.item.ItemStack
+import net.minecraft.resources.ResourceLocation
 *///?}
 
 //? if >=1.21 {
@@ -49,9 +49,9 @@ object GameSession {
             return Place(WORLD_PREFIX + folder, integrated.worldData.levelName, false)
             //?} else {
             /*client.player ?: return null
-            val server = client.currentServerEntry
+            val server = client.currentServer
             if (server != null && !client.isIntegratedServerRunning) return Place(server.ip.lowercase(), server.name, true)
-            val integrated = client.server ?: return null
+            val integrated = client.singleplayerServer ?: return null
             return Place(WORLD_PREFIX + integrated.worldSaveName, integrated.worldName, false)
             *///?}
         }
@@ -71,39 +71,39 @@ object GameSession {
     /** The player inventory index a menu slot shows, or -1 when it belongs to another container */
     @JvmStatic
     fun inventoryIndex(slot: MenuSlot): Int {
-        val target = (slot as? CreativeSlotAccessor)?.`favorita$getTarget`() ?: slot
+        val target = creativeTarget(slot) ?: slot
+        // Read from the field, since subclasses may override the getter
         //? if >=1.21 {
-        val isPlayerInventory = target.container is Inventory
+        return if (target.container is Inventory) target.slot else -1
         //?} else {
-        /*val isPlayerInventory = target.inventory is PlayerInventory
+        /*return if (target.inventory is Inventory) target.id else -1
         *///?}
-        return if (isPlayerInventory) (target as SlotAccessor).`favorita$getSlotIndex`() else -1
     }
 
     /** The player inventory index behind a slot id of the open menu */
     fun inventoryIndexInOpenMenu(slotId: Int): Int {
         val player = client.player ?: return -1
-        //? if >=1.21 {
         val slots = player.containerMenu.slots
-        //?} else {
-        /*val slots = player.menu.slots
-        *///?}
         return if (slotId in slots.indices) inventoryIndex(slots[slotId]) else -1
     }
 
     /** The player inventory index behind a slot id of the player's own inventory menu */
     fun inventoryIndexInPlayerMenu(slotId: Int): Int {
         val player = client.player ?: return -1
-        //? if >=1.21 {
         val slots = player.inventoryMenu.slots
-        //?} else {
-        /*val slots = player.playerMenu.slots
-        *///?}
         return if (slotId in slots.indices) inventoryIndex(slots[slotId]) else -1
     }
 
     /** The menu slot id a creative inventory tab wrapper stands for in the player's own menu, or null for any other slot */
-    fun creativeTargetId(slot: MenuSlot): Int? = (slot as? CreativeSlotAccessor)?.`favorita$getTarget`()?.index
+    fun creativeTargetId(slot: MenuSlot): Int? = creativeTarget(slot)?.index
+
+    /** The creative inventory tab shows wrappers whose own index is the menu's, so locks look through them to the real slot */
+    private fun creativeTarget(slot: MenuSlot): MenuSlot? =
+        //? if >=1.21 {
+        (slot as? CreativeModeInventoryScreen.SlotWrapper)?.target
+        //?} else {
+        /*(slot as? CreativeInventoryScreen.CreativeInventorySlot)?.slot
+        *///?}
 
     /** Whether a locked inventory slot holds what double-clicking would gather onto the cursor */
     fun gatherWouldTakeFrom(isLocked: (Int) -> Boolean): Boolean {
@@ -117,7 +117,7 @@ object GameSession {
         }
         //?} else {
         /*val carried: ItemStack = inventory.cursorItem ?: return false
-        return (0 until inventory.size).any { index ->
+        return (0 until inventory.containerSize).any { index ->
             val stack: ItemStack? = inventory.getItem(index)
             isLocked(index) && stack != null && stack.matchesItem(carried) && ItemStack.matchesNbt(stack, carried)
         }
@@ -130,7 +130,7 @@ object GameSession {
         *///?} elif >=1.21 {
         client.soundManager.play(SimpleSoundInstance.forUI(SoundEvents.EXPERIENCE_ORB_PICKUP, if (locked) 1.2f else 0.8f))
         //?} else {
-        /*client.soundManager.play(SimpleSoundInstance.of(Identifier("random.orb"), if (locked) 1.2f else 0.8f))
+        /*client.soundManager.play(SimpleSoundInstance.of(ResourceLocation("random.orb"), if (locked) 1.2f else 0.8f))
         *///?}
     }
 
@@ -140,7 +140,7 @@ object GameSession {
         *///?} elif >=1.21 {
         client.soundManager.play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BASS, 1f))
         //?} else {
-        /*client.soundManager.play(SimpleSoundInstance.of(Identifier("note.bass"), 1f))
+        /*client.soundManager.play(SimpleSoundInstance.of(ResourceLocation("note.bass"), 1f))
         *///?}
     }
 
