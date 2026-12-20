@@ -14,7 +14,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 //?} else {
-/*import net.minecraft.client.ClientPlayerInteractionManager;
+/*import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.gui.screen.game.inventory.CreativeInventoryScreen;
 import net.minecraft.inventory.slot.InventorySlot;
 import net.minecraft.world.item.ItemStack;
@@ -66,8 +66,8 @@ public class CreativeScreenMixin {
         return !SlotLocks.keepsOnCreativeClear(slotId);
     }
     //?} else {
-    /*@WrapWithCondition(method = "clickSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/ClientPlayerInteractionManager;addItemToCreativeMenu(Lnet/minecraft/world/item/ItemStack;I)V"))
-    private boolean favorita$keepLockedSlots(ClientPlayerInteractionManager interactionManager, ItemStack stack, int slotId) {
+    /*@WrapWithCondition(method = "clickSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;addItemToCreativeMenu(Lnet/minecraft/world/item/ItemStack;I)V"))
+    private boolean favorita$keepLockedSlots(MultiPlayerGameMode interactionManager, ItemStack stack, int slotId) {
         return !SlotLocks.keepsOnCreativeClear(slotId);
     }
     *///?}

@@ -131,11 +131,11 @@ object QuickMoves {
     }
 
     private fun click(menu: InventoryMenu, slotId: Int) {
-        client.interactionManager.clickSlot(menu.networkId, slotId, 0, 0, client.player)
+        client.gameMode.clickSlot(menu.networkId, slotId, 0, 0, client.player)
     }
 
     private fun sendCreativeSlot(stack: ItemStack?, slotId: Int) {
-        client.interactionManager.addItemToCreativeMenu(stack, slotId)
+        client.gameMode.addItemToCreativeMenu(stack, slotId)
     }
 
     private fun sameStack(a: ItemStack?, b: ItemStack?) = ItemStack.matches(a, b)

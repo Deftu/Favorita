@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.world.entity.player.Player;
 //?} else {
-/*import net.minecraft.client.ClientPlayerInteractionManager;
+/*import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 *///?}
@@ -23,7 +23,7 @@ import net.minecraft.world.inventory.ContainerInput;
 //? if >=1.21 {
 @Mixin(MultiPlayerGameMode.class)
 //?} else {
-/*@Mixin(ClientPlayerInteractionManager.class)
+/*@Mixin(MultiPlayerGameMode.class)
 *///?}
 public class GameModeMixin {
     //? if >=26.1 {
