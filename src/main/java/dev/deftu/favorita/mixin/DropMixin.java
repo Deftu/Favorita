@@ -13,6 +13,7 @@ import net.minecraft.client.player.LocalPlayer;
 *///?} else {
 /*import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
+import org.jspecify.annotations.Nullable;
 *///?}
 
 //? if >=26.3 {
@@ -35,7 +36,7 @@ public class DropMixin {
     }
     *///?} else {
     /*@WrapMethod(method = "dropItem")
-    private ItemEntity favorita$blockLockedDrop(boolean fullStack, Operation<ItemEntity> original) {
+    private @Nullable ItemEntity favorita$blockLockedDrop(boolean fullStack, Operation<ItemEntity> original) {
         return SlotLocks.blocksDrop() ? null : original.call(fullStack);
     }
     *///?}

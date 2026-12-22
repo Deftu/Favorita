@@ -12,6 +12,7 @@ import net.minecraft.world.entity.player.Player;
 /*import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 *///?}
 
 //? if >=26.1 {
@@ -38,7 +39,7 @@ public class GameModeMixin {
     }
     *///?} else {
     /*@WrapMethod(method = "clickSlot")
-    private ItemStack favorita$blockLockedSlots(int networkId, int slotId, int button, int action, Player player, Operation<ItemStack> original) {
+    private @Nullable ItemStack favorita$blockLockedSlots(int networkId, int slotId, int button, int action, Player player, Operation<ItemStack> original) {
         return SlotLocks.blocksMenuClick(slotId, button, action) ? null : original.call(networkId, slotId, button, action, player);
     }
     *///?}
