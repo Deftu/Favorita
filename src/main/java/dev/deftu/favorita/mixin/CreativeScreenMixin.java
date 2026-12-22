@@ -1,11 +1,11 @@
 package dev.deftu.favorita.mixin;
 
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import dev.deftu.favorita.slots.SlotLocks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 //? if >=1.21 {
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
@@ -32,30 +32,30 @@ import net.minecraft.world.inventory.ContainerInput;
 
 /** The creative screen edits the inventory itself instead of asking the game mode, so its clicks are checked here */
 //? if >=1.21 {
-@Mixin(CreativeModeInventoryScreen.class)
+@Mixin(value = CreativeModeInventoryScreen.class, priority = 1100)
 //?} else {
-/*@Mixin(CreativeInventoryScreen.class)
+/*@Mixin(value = CreativeInventoryScreen.class, priority = 1100)
 *///?}
 public class CreativeScreenMixin {
     //? if >=26.4 {
-    /*@WrapMethod(method = "slotClicked")
-    private void favorita$blockLockedSlots(SlotWidget widget, int slotId, int button, ContainerInput input, Operation<Void> original) {
-        if (!SlotLocks.blocksCreativeClick(widget == null ? null : widget.slot(), button, input)) original.call(widget, slotId, button, input);
+    /*@Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
+    private void favorita$blockLockedSlots(SlotWidget widget, int slotId, int button, ContainerInput input, CallbackInfo ci) {
+        if (SlotLocks.blocksCreativeClick(widget == null ? null : widget.slot(), button, input)) ci.cancel();
     }
     *///?} elif >=26.1 {
-    @WrapMethod(method = "slotClicked")
-    private void favorita$blockLockedSlots(Slot slot, int slotId, int button, ContainerInput input, Operation<Void> original) {
-        if (!SlotLocks.blocksCreativeClick(slot, button, input)) original.call(slot, slotId, button, input);
+    @Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
+    private void favorita$blockLockedSlots(Slot slot, int slotId, int button, ContainerInput input, CallbackInfo ci) {
+        if (SlotLocks.blocksCreativeClick(slot, button, input)) ci.cancel();
     }
     //?} elif >=1.21 {
-    /*@WrapMethod(method = "slotClicked")
-    private void favorita$blockLockedSlots(Slot slot, int slotId, int button, ClickType type, Operation<Void> original) {
-        if (!SlotLocks.blocksCreativeClick(slot, button, type)) original.call(slot, slotId, button, type);
+    /*@Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
+    private void favorita$blockLockedSlots(Slot slot, int slotId, int button, ClickType type, CallbackInfo ci) {
+        if (SlotLocks.blocksCreativeClick(slot, button, type)) ci.cancel();
     }
     *///?} else {
-    /*@WrapMethod(method = "clickSlot")
-    private void favorita$blockLockedSlots(InventorySlot slot, int slotId, int button, int action, Operation<Void> original) {
-        if (!SlotLocks.blocksCreativeClick(slot, button, action)) original.call(slot, slotId, button, action);
+    /*@Inject(method = "clickSlot", at = @At("HEAD"), cancellable = true)
+    private void favorita$blockLockedSlots(InventorySlot slot, int slotId, int button, int action, CallbackInfo ci) {
+        if (SlotLocks.blocksCreativeClick(slot, button, action)) ci.cancel();
     }
     *///?}
 

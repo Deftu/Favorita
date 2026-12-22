@@ -8,7 +8,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
@@ -18,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //? if >=1.21 {
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 //?} else {
 /*import net.minecraft.inventory.menu.InventoryMenu;
 import net.minecraft.inventory.slot.InventorySlot;
@@ -42,7 +42,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 //?}
 
-@Mixin(AbstractContainerScreen.class)
+@Mixin(value = AbstractContainerScreen.class, priority = 1100)
 public abstract class ContainerScreenMixin {
     //? if >=26.4 {
     /*@Shadow @Final private List<SlotGroup> slotGroups;
@@ -89,36 +89,34 @@ public abstract class ContainerScreenMixin {
 
     // OneConfig stores 1.8.9 binds in modern key codes, so LWJGL 2's codes are translated before comparing
     //? if >=1.21.11 {
-    @WrapMethod(method = "keyPressed")
-    private boolean favorita$toggleOnKey(KeyEvent event, Operation<Boolean> original) {
-        return (FavoriteKey.matchesKey(event.key()) && favorita$toggleHovered()) || original.call(event);
+    @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
+    private void favorita$toggleOnKey(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
+        if (FavoriteKey.matchesKey(event.key()) && favorita$toggleHovered()) cir.setReturnValue(true);
     }
 
-    @WrapMethod(method = "mouseClicked")
-    private boolean favorita$toggleOnClick(MouseButtonEvent event, boolean doubleClick, Operation<Boolean> original) {
-        return (FavoriteKey.matchesMouse(event.button()) && favorita$toggleHovered()) || original.call(event, doubleClick);
+    @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
+    private void favorita$toggleOnClick(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
+        if (FavoriteKey.matchesMouse(event.button()) && favorita$toggleHovered()) cir.setReturnValue(true);
     }
     //?} elif >=1.21 {
-    /*@WrapMethod(method = "keyPressed")
-    private boolean favorita$toggleOnKey(int keyCode, int scanCode, int modifiers, Operation<Boolean> original) {
-        return (FavoriteKey.matchesKey(keyCode) && favorita$toggleHovered()) || original.call(keyCode, scanCode, modifiers);
+    /*@Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
+    private void favorita$toggleOnKey(int keyCode, int scanCode, int modifiers, CallbackInfoReturnable<Boolean> cir) {
+        if (FavoriteKey.matchesKey(keyCode) && favorita$toggleHovered()) cir.setReturnValue(true);
     }
 
-    @WrapMethod(method = "mouseClicked")
-    private boolean favorita$toggleOnClick(double mouseX, double mouseY, int button, Operation<Boolean> original) {
-        return (FavoriteKey.matchesMouse(button) && favorita$toggleHovered()) || original.call(mouseX, mouseY, button);
+    @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
+    private void favorita$toggleOnClick(double mouseX, double mouseY, int button, CallbackInfoReturnable<Boolean> cir) {
+        if (FavoriteKey.matchesMouse(button) && favorita$toggleHovered()) cir.setReturnValue(true);
     }
     *///?} else {
-    /*@WrapMethod(method = "keyPressed")
-    private void favorita$toggleOnKey(char character, int keyCode, Operation<Void> original) {
-        if (FavoriteKey.matchesKey(KeyCodes.fromLegacy(keyCode).getValue()) && favorita$toggleHovered()) return;
-        original.call(character, keyCode);
+    /*@Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
+    private void favorita$toggleOnKey(char character, int keyCode, CallbackInfo ci) {
+        if (FavoriteKey.matchesKey(KeyCodes.fromLegacy(keyCode).getValue()) && favorita$toggleHovered()) ci.cancel();
     }
 
-    @WrapMethod(method = "mouseClicked")
-    private void favorita$toggleOnClick(int mouseX, int mouseY, int button, Operation<Void> original) {
-        if (FavoriteKey.matchesMouse(KeyCodes.mouseFromLegacy(button)) && favorita$toggleHovered()) return;
-        original.call(mouseX, mouseY, button);
+    @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
+    private void favorita$toggleOnClick(int mouseX, int mouseY, int button, CallbackInfo ci) {
+        if (FavoriteKey.matchesMouse(KeyCodes.mouseFromLegacy(button)) && favorita$toggleHovered()) ci.cancel();
     }
     *///?}
 
