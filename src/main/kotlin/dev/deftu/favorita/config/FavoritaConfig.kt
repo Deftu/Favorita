@@ -4,7 +4,9 @@ import dev.deftu.favorita.Favorita
 import dev.deftu.favorita.slots.SlotLocks
 import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.KtConfig
+import org.polyfrost.oneconfig.api.platform.v1.DesktopHelper
 import org.polyfrost.oneconfig.api.ui.v1.keybind.KeybindHelper
+import java.net.URI
 
 enum class HotbarLocks(val label: String) {
     ALWAYS("Always"),
@@ -21,6 +23,7 @@ enum class BlockedFeedback(val label: String) {
 object FavoritaConfig : KtConfig("favorita.json", Favorita.NAME, Category.QOL, Favorita.ICON) {
     private const val GENERAL = "General"
     private const val APPEARANCE = "Appearance"
+    private const val SUPPORT = "Support"
 
     var enabled by masterToggle()
 
@@ -92,4 +95,44 @@ object FavoritaConfig : KtConfig("favorita.json", Favorita.NAME, Category.QOL, F
         subcategory = "Locks",
         stringTransformer = { it.label },
     )
+
+    val openDiscord by button(
+        name = "Discord",
+        text = "Join",
+        description = "Get help or suggest features.",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DesktopHelper.browse(URI("https://go.deftu.dev/discord")) }
+
+    val reportBug by button(
+        name = "Report a bug",
+        text = "Open",
+        description = "Open an issue on GitHub.",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DesktopHelper.browse(URI("https://github.com/Deftu/Favorita/issues")) }
+
+    val copyDebugInfo by button(
+        name = "Debug info",
+        text = "Copy",
+        description = "Copies your versions and mod list, so you can paste them into a bug report.",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DebugInfo.copy() }
+
+    val openKofi by button(
+        name = "Ko-fi",
+        text = "Open",
+        description = "Leave a tip if you enjoy the mod.",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DesktopHelper.browse(URI("https://go.deftu.dev/kofi")) }
+
+    val moreMods by button(
+        name = "More of my mods",
+        text = "Open",
+        description = "See my other mods on Modrinth.",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DesktopHelper.browse(URI("https://go.deftu.dev/modrinth")) }
 }
