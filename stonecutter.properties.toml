@@ -8,6 +8,7 @@ deps.oneconfig = "1.12.1"
 
 publish.modrinth = "XLpX6IPW"
 publish.curseforge = "1792086"
+publish.github = "Deftu/Favorita"
 
 ["1.21.1"]
 mod.mc_compat = ">=1.21 <=1.21.1"
